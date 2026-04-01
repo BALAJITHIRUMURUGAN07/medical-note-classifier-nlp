@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medical Note Classifier</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Medical Note Classifier</h1>
+      <p>Paste a clinical note below to detect symptoms, conditions, and predict the most likely phenotype.</p>
+    </header>
+
+    <form action="/analyze" method="post">
+      <label for="note">Clinical note (example: fever, cough, shortness of breath)</label>
+      <textarea id="note" name="note" rows="10" placeholder="Paste a clinical note such as: Patient reports fever, cough, and shortness of breath." aria-label="Clinical note input">{{ note }}</textarea>
+      <button type="submit">Analyze note</button>
+    </form>
+
+    <section class="result">
+      <h2>Prediction</h2>
+      <div class="output">{{ phenotype }}</div>
+
+      {% if entities %}
+      <h2>Named entities</h2>
+      <table>
+        <thead>
+          <tr><th>Entity</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+          {% for entity in entities %}
+          <tr>
+            <td>{{ entity.text }}</td>
+            <td>{{ entity.type }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </section>
+
+    <section class="help">
+      <h2>How it works</h2>
+      <p>This demo uses pattern-based named entity recognition and a phenotype classifier keyed to common symptom and condition terms.</p>
+      <p>Use this web app as a prototype for building an EHR note classifier on datasets like MIMIC-III.</p>
+    </section>
+  </main>
+</body>
+</html>
