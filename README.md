@@ -30,7 +30,7 @@ A simple Flask web app prototype for extracting symptoms and conditions from cli
 ## Output Screenshots
 
 Input
-![Input Interface](input_interface(2).jpeg)
+![Input Interface(2)](input_interface(2).jpeg)
 
 Prediction
 ![Prediction_Output](prediction_output.jpeg)
